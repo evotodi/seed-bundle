@@ -16,6 +16,8 @@ Install the package with:
 composer require evotodi/seed-bundle
 ```
 
+The bundle supports DoctrineBundle 2.x and 3.x with Doctrine ORM 3.x.
+DoctrineBundle 3.x requires PHP 8.4 or newer.
 
 (Optional) Load seeds as services `config/services.yaml`  
 In Symfony default services.yaml classes in src/ are loaded as services, so creating a folder src/DataSeeds/ will load the seeds as services. 
