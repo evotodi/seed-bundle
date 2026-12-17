@@ -2,7 +2,9 @@
 
 namespace Evotodi\SeedBundle\Tests\App;
 
+use Composer\InstalledVersions;
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
+use Doctrine\ORM\Configuration;
 use Evotodi\SeedBundle\EvotodiSeedBundle;
 use Exception;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
@@ -36,5 +38,15 @@ class AppKernel extends Kernel
 	protected function configureContainer(ContainerBuilder $container, LoaderInterface $loader): void
     {
 		$loader->load(__DIR__.'/config.yaml');
+
+		// DoctrineBundle 2 requires an opt-in to use native lazy objects.
+		$doctrineBundleVersion = InstalledVersions::getVersion('doctrine/doctrine-bundle');
+		if (PHP_VERSION_ID >= 80400
+			&& method_exists(Configuration::class, 'enableNativeLazyObjects')
+			&& version_compare($doctrineBundleVersion, '2.16.0', '>=')
+			&& version_compare($doctrineBundleVersion, '3.0.0', '<')
+		) {
+			$container->prependExtensionConfig('doctrine', ['orm' => ['enable_native_lazy_objects' => true]]);
+		}
 	}
 }

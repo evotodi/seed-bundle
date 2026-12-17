@@ -7,11 +7,10 @@ framework:
     http_method_override: false
 doctrine:
     dbal:
+        driver: pdo_sqlite
         memory: true
     orm:
-        enable_native_lazy_objects: true
-        controller_resolver:
-            auto_mapping: false
+        auto_mapping: false
 services:
     Evotodi\SeedBundle\Tests\fixtures\:
         resource: '../fixtures/*'
